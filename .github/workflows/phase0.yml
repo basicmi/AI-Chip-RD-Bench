@@ -117,6 +117,15 @@ jobs:
           source "$RUNNER_TEMP/oss-cad-suite/environment"
           python3 -m chiprd.cordic_macrostep_proof \
             --output artifacts/architecture/macrostep-lemma
+      # Independently parse Golden and generated RTL and prove each combinational
+      # macrostep miter with Yosys SAT. This does not replace sequential EQY.
+      - name: Prove RTL-derived CORDIC macrostep SAT miters
+        shell: bash
+        run: |
+          source "$RUNNER_TEMP/oss-cad-suite/environment"
+          python3 -m chiprd.cordic_rtl_macrostep \
+            --output artifacts/architecture/rtl-macrostep \
+            --timeout-seconds 90
       - name: Evaluate generated 2x and 4x CORDIC microarchitectures independently
         shell: bash
         run: |
